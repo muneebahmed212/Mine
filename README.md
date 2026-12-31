@@ -1,5 +1,4 @@
 
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1077,4 +1076,4 @@ function sayYes() {
 </script>
 
 </body>
-</html
+
