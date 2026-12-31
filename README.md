@@ -1,4 +1,5 @@
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1071,9 +1072,19 @@ function sayYes() {
 
         if (fireAnimation) {
             cancelAnimationFrame(fireAnimation);
-            fireAnimation 
+            fireAnimation = null;
+        }
+
+        fireCanvas.style.display = "none";
+
+        document.getElementById("lovePopup").style.display = "flex";
+
+        launchFireworks();
+
+    }, 1600);
+}
 
 </script>
 
 </body>
-
+</html>
