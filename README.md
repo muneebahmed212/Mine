@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muneeb ❤️ Anusha | New Year Surprise</title>
+<title>Muneeb ❤️ Anusha | Our 2027</title>
 
 <style>
 * {
@@ -29,7 +29,9 @@ body {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    animation: appear 0.8s ease;
+    position: relative;
+    z-index: 1;
+    animation: appear .8s ease;
 }
 
 .screen.active { display: flex; }
@@ -123,7 +125,7 @@ button:active { transform: scale(.95); }
     to { opacity: 1; transform: scale(1.1); }
 }
 
-canvas {
+#heartCanvas {
     background: rgba(255,255,255,.04);
     border: 2px solid #ff69aa;
     border-radius: 18px;
@@ -170,6 +172,13 @@ input {
     margin-top: 12px;
 }
 
+.signature {
+    color: #ff91c2;
+    font-style: italic;
+    margin-top: 20px;
+    font-size: 17px;
+}
+
 .stars, .floating-hearts {
     position: fixed;
     inset: 0;
@@ -204,47 +213,230 @@ input {
     }
 }
 
-.screen {
-    position: relative;
-    z-index: 1;
+/* QUESTION */
+
+.question-box {
+    background: rgba(20,50,95,.8);
+    border: 1px solid #ff70ad;
+    border-radius: 25px;
+    padding: 30px 20px;
+    max-width: 500px;
+    box-shadow: 0 0 30px #ff1680;
 }
 
-#finalPopup {
+.yes-button {
+    font-size: 22px;
+    padding: 18px 65px;
+    background: linear-gradient(135deg,#ff70ad,#e60073);
+    animation: yesGlow 1.5s infinite alternate;
+}
+
+@keyframes yesGlow {
+    from { box-shadow: 0 0 15px #ff1680; }
+    to { box-shadow: 0 0 40px #ff1680; }
+}
+
+/* FULL SCREEN ROTATION */
+
+body.celebrating {
+    animation: fullRotation 1.5s ease-in-out;
+}
+
+@keyframes fullRotation {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(.7); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* FINAL POPUP */
+
+#lovePopup {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.88);
-    z-index: 10;
+    z-index: 100;
+    background: rgba(2,8,23,.97);
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 15px;
+    overflow-y: auto;
 }
 
-.popup {
-    background: linear-gradient(145deg, #102b57, #07152e);
+.love-card {
+    width: min(100%, 440px);
+    padding: 25px 18px;
     border: 2px solid #ff70ad;
-    box-shadow: 0 0 35px #ff1680;
-    border-radius: 25px;
-    padding: 30px 20px;
-    width: min(100%, 410px);
-    animation: appear .7s ease;
+    border-radius: 28px;
+    background: linear-gradient(145deg,#15366b,#07152e);
+    box-shadow: 0 0 45px #ff1680;
+    animation: appear 1s ease;
 }
 
-.popup h1 { font-size: 30px; }
+/* ANIMATED HUGGING COUPLE */
 
-.signature {
+.hug-scene {
+    position: relative;
+    width: 290px;
+    height: 225px;
+    max-width: 100%;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.person {
+    position: absolute;
+    bottom: 8px;
+    width: 125px;
+    height: 195px;
+}
+
+.boy {
+    left: 5px;
+    animation: boyHug 2.4s ease-in-out infinite;
+}
+
+.girl {
+    right: 5px;
+    animation: girlHug 2.4s ease-in-out infinite;
+}
+
+.head {
+    position: absolute;
+    top: 0;
+    left: 29px;
+    width: 67px;
+    height: 70px;
+    background: #e9b18b;
+    border-radius: 48% 48% 45% 45%;
+    z-index: 3;
+}
+
+.boy .hair {
+    position: absolute;
+    top: -6px;
+    left: -2px;
+    width: 71px;
+    height: 35px;
+    background: #30201e;
+    border-radius: 50% 50% 20% 20%;
+}
+
+.girl .hair {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 83px;
+    height: 88px;
+    background: #38201f;
+    border-radius: 48% 48% 35% 35%;
+    z-index: -1;
+}
+
+.eyes {
+    position: absolute;
+    top: 33px;
+    left: 19px;
+    width: 6px;
+    height: 6px;
+    background: #30201e;
+    border-radius: 50%;
+    box-shadow: 22px 0 #30201e;
+}
+
+.smile {
+    position: absolute;
+    top: 46px;
+    left: 26px;
+    width: 16px;
+    height: 8px;
+    border-bottom: 2px solid #a54c59;
+    border-radius: 50%;
+}
+
+.person-body {
+    position: absolute;
+    top: 66px;
+    left: 15px;
+    width: 97px;
+    height: 120px;
+    border-radius: 35px 35px 18px 18px;
+    z-index: 2;
+}
+
+.boy .person-body {
+    background: linear-gradient(135deg,#397bd1,#15366b);
+}
+
+.girl .person-body {
+    background: linear-gradient(135deg,#ff80b5,#d41476);
+}
+
+/* ARMS */
+
+.hug-arm {
+    position: absolute;
+    top: 91px;
+    width: 100px;
+    height: 24px;
+    border-radius: 30px;
+    background: #e9b18b;
+    z-index: 5;
+}
+
+.boy .hug-arm {
+    left: 70px;
+    transform-origin: left center;
+    animation: boyArm 2.4s ease-in-out infinite;
+}
+
+.girl .hug-arm {
+    right: 70px;
+    transform-origin: right center;
+    animation: girlArm 2.4s ease-in-out infinite;
+}
+
+@keyframes boyHug {
+    0%,100% { transform: translateX(0); }
+    50% { transform: translateX(30px); }
+}
+
+@keyframes girlHug {
+    0%,100% { transform: translateX(0); }
+    50% { transform: translateX(-30px); }
+}
+
+@keyframes boyArm {
+    0%,100% { transform: rotate(-12deg); }
+    50% { transform: rotate(-42deg); }
+}
+
+@keyframes girlArm {
+    0%,100% { transform: rotate(12deg); }
+    50% { transform: rotate(42deg); }
+}
+
+.love-message {
     color: #ff91c2;
-    font-style: italic;
+    font-size: 23px;
+    font-weight: bold;
+    text-shadow: 0 0 15px #ff1680;
+    line-height: 1.6;
     margin-top: 20px;
-    font-size: 17px;
 }
 
 #fireworks {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 20;
+    z-index: 200;
     display: none;
+}
+
+@media (max-width: 360px) {
+    .hug-scene {
+        transform: scale(.9);
+        transform-origin: center;
+    }
 }
 
 </style>
@@ -256,160 +448,136 @@ input {
 <div class="floating-hearts" id="floatingHearts"></div>
 <canvas id="fireworks"></canvas>
 
-
-<!-- 1. WELCOME -->
+<!-- WELCOME -->
 
 <section class="screen active" id="welcome">
 
-<p class="small">A SPECIAL SURPRISE CREATED WITH LOVE</p>
+    <p class="small">A SPECIAL SURPRISE CREATED WITH LOVE</p>
 
-<h1 class="glow">Happy New Year 2027 ✨</h1>
+    <h1 class="glow">Happy New Year 2027 ✨</h1>
 
-<div class="names">
-MUNEEB <span style="color:white;">❤️</span> ANUSHA
-</div>
+    <div class="names">MUNEEB ❤️ ANUSHA</div>
 
-<div class="heart">💗</div>
+    <div class="heart">💗</div>
 
-<h2>My Beautiful Anusha</h2>
+    <h2>My Beautiful Anusha</h2>
 
-<p>
-This little website is not just a New Year wish.
-It's a small piece of my heart, made especially
-for the most special girl in my life.
-</p>
+    <p>
+        This little website is not just a New Year wish.
+        It's a small piece of my heart, made especially
+        for the most special girl in my life.
+    </p>
 
-<p style="margin-top:18px;">
-I have a few surprises waiting for you.
-Are you ready, my love? 💕
-</p>
+    <p style="margin-top:18px;">
+        I have a few surprises waiting for you.
+        Are you ready, my love? 💕
+    </p>
 
-<button onclick="showScreen('candleScreen')">
-Begin Our Little Surprise 💌
-</button>
+    <button onclick="showScreen('candleScreen')">
+        Begin Our Little Surprise 💌
+    </button>
 
-<p class="signature">With love, Muneeb ❤️</p>
+    <p class="signature">With love, Muneeb ❤️</p>
 
 </section>
 
 
-<!-- 2. CANDLE -->
+<!-- CANDLE -->
 
 <section class="screen" id="candleScreen">
 
-<p class="small">A WISH FROM MY HEART TO YOURS</p>
+    <p class="small">A WISH FROM MY HEART TO YOURS</p>
 
-<h1>Make A Wish, Anusha ✨</h1>
+    <h1>Make A Wish, Anusha ✨</h1>
 
-<p>
-Close your eyes, think of something beautiful
-and make a wish for this new year.
-</p>
+    <p>Close your eyes, think of something beautiful
+       and make a wish for this new year.</p>
 
-<div class="candle" id="candle" onclick="blowCandle()">
-<span class="flame" id="flame">🔥</span><br>
-🕯️
-</div>
+    <div class="candle" onclick="blowCandle()">
+        <span class="flame" id="flame">🔥</span><br>🕯️
+    </div>
 
-<p id="candleText">Tap the candle to blow it out 💨</p>
+    <p id="candleText">Tap the candle to blow it out 💨</p>
 
-<button id="candleButton" onclick="blowCandle()">
-Blow The Candle 💨
-</button>
+    <button id="candleButton" onclick="blowCandle()">
+        Blow The Candle 💨
+    </button>
 
-<button id="heartNext" style="display:none;"
-onclick="showScreen('heartScreen')">
-Continue, My Love ❤️
-</button>
+    <button id="heartNext" style="display:none;"
+        onclick="showScreen('heartScreen')">
+        Continue, My Love ❤️
+    </button>
 
 </section>
 
 
-<!-- 3. HEART -->
+<!-- HEART DRAWING -->
 
 <section class="screen" id="heartScreen">
 
-<p class="small">A LITTLE PIECE OF MY HEART</p>
+    <p class="small">A LITTLE PIECE OF MY HEART</p>
 
-<h1>Draw Our Heart ❤️</h1>
+    <h1>Draw Our Heart ❤️</h1>
 
-<p>
-Anusha, this heart represents my love.
-Trace the little pink dots with your finger.
-</p>
+    <p>Anusha, this heart represents my love.
+       Trace the little pink dots with your finger.</p>
 
-<br>
+    <canvas id="heartCanvas" width="420" height="420"></canvas>
 
-<canvas id="heartCanvas" width="420" height="420"></canvas>
+    <p class="small">Every little dot is a reminder of my love for you.</p>
 
-<p class="small">
-Every little dot is a reminder of my love for you.
-</p>
+    <button onclick="clearDrawing()">Draw Again ↻</button>
 
-<button onclick="clearDrawing()">Draw Again ↻</button>
-
-<button onclick="showScreen('pinScreen')">
-My Heart Is Complete ❤️
-</button>
+    <button onclick="showScreen('pinScreen')">
+        My Heart Is Complete ❤️
+    </button>
 
 </section>
 
 
-<!-- 4. PIN -->
+<!-- PIN -->
 
 <section class="screen" id="pinScreen">
 
-<p class="small">ONLY YOU KNOW THIS LITTLE SECRET</p>
+    <p class="small">ONLY YOU KNOW THIS LITTLE SECRET</p>
 
-<h1>A Secret For You 🔐</h1>
+    <h1>A Secret For You 🔐</h1>
 
-<div class="heart">💌</div>
+    <div class="heart">💌</div>
 
-<p>
-There is something special waiting behind
-this little secret. Unlock it, my girl!
-</p>
+    <p>There is something special waiting behind this
+       little secret. Unlock it, my girl!</p>
 
-<h2>Enter Your Secret PIN</h2>
+    <h2>Enter Your Secret PIN</h2>
 
-<input
-type="password"
-id="pinInput"
-placeholder="••••"
-maxlength="4"
-inputmode="numeric"
-autocomplete="off"
->
+    <input type="password" id="pinInput"
+        placeholder="••••" maxlength="4"
+        inputmode="numeric" autocomplete="off">
 
-<br>
+    <br>
 
-<button onclick="checkPIN()">
-Unlock My Heart 🔓
-</button>
+    <button onclick="checkPIN()">Unlock My Heart 🔓</button>
 
-<p id="pinMessage"></p>
+    <p id="pinMessage"></p>
 
 </section>
 
 
-<!-- 5. LOVE LETTER -->
+<!-- LOVE LETTER -->
 
 <section class="screen" id="letterScreen">
 
-<p class="small">A LETTER FROM MUNEEB TO ANUSHA</p>
+    <p class="small">A LETTER FROM MUNEEB TO ANUSHA</p>
 
-<h1 class="glow">My Love, Anusha ❤️</h1>
+    <h1 class="glow">My Love, Anusha ❤️</h1>
 
-<div class="heart">💗</div>
+    <div class="heart">💗</div>
 
-<div class="letter">
+    <div class="letter">
 
-<h2 style="text-align:center;">
-To My Favourite Girl
-</h2>
+        <h2 style="text-align:center;">To My Favourite Girl</h2>
 
-<p>
-My Dearest Anusha ❤️
+        <p>My Dearest Anusha ❤️
 
 Happy New Year, my beautiful girl!
 
@@ -440,59 +608,122 @@ HAPPY NEW YEAR, MY LOVE! 🎉
 Forever sending you love,
 
 Yours,
-Muneeb ❤️
-</p>
+Muneeb ❤️</p>
 
-</div>
+    </div>
 
-<button onclick="showFinal()">
-One Last Thing, Anusha 💗
-</button>
+    <button onclick="showScreen('questionScreen')">
+        One Last Question, My Love ❤️
+    </button>
 
 </section>
 
 
-<!-- 6. FINAL POPUP -->
+<!-- FINAL QUESTION -->
 
-<div id="finalPopup">
+<section class="screen" id="questionScreen">
 
-<div class="popup">
+    <p class="small">JUST ONE LAST QUESTION FROM MY HEART</p>
 
-<div class="heart">💗</div>
+    <div class="heart">💗</div>
 
-<h1>Thank You, Anusha!</h1>
+    <h1 class="glow">My Beautiful Anusha ❤️</h1>
 
-<h2>For Everything ❤️</h2>
+    <div class="question-box">
 
-<p>
-Thank you for being you.
+        <h2>
+            Will you spend 2027 with me
+            and the rest of your life? 
+        </h2>
 
-Thank you for every smile,
-every beautiful moment,
-every bit of love and care.
+        <p style="margin-top:20px;">
+            I want to make more memories with you,
+            share more smiles, support you,
+            and fill our days with happiness.
+        </p>
 
-Thank you for making my world
-a little more beautiful.
+        <p style="margin-top:20px;">
+            So tell me, my love...
+        </p>
 
-I hope you always remember
-how special you are to me.
-</p>
+        <button class="yes-button" onclick="sayYes()">
+            YES! ❤️
+        </button>
 
-<div class="names" style="font-size:25px;">
-MUNEEB ❤️ ANUSHA
-</div>
+        <p class="signature">
+            Only one answer can make my heart happy!
+        </p>
 
-<h2>HAPPY NEW YEAR 2027 🎉</h2>
+    </div>
 
-<p class="signature">
-Made with endless love by Muneeb.
-</p>
+</section>
 
-<button onclick="closeFinal()">
-One More Hug 🤗
-</button>
 
-</div>
+<!-- FINAL THANK YOU POPUP -->
+
+<div id="lovePopup">
+
+    <div class="love-card">
+
+        <h1 class="glow">THANK YOU!</h1>
+
+        <h2>Thank You For Everything, Anusha ❤️</h2>
+
+        <p style="margin:15px auto;">
+            Thank you for choosing me,
+            for your love, your care,
+            and for being such a beautiful part of my life.
+        </p>
+
+        <!-- ANIMATED BOY AND GIRL -->
+
+        <div class="hug-scene">
+
+            <div class="person boy">
+
+                <div class="head">
+                    <div class="hair"></div>
+                    <div class="eyes"></div>
+                    <div class="smile"></div>
+                </div>
+
+                <div class="person-body"></div>
+                <div class="hug-arm"></div>
+
+            </div>
+
+            <div class="person girl">
+
+                <div class="head">
+                    <div class="hair"></div>
+                    <div class="eyes"></div>
+                    <div class="smile"></div>
+                </div>
+
+                <div class="person-body"></div>
+                <div class="hug-arm"></div>
+
+            </div>
+
+        </div>
+
+        <div class="love-message">
+            I LOVE YOU SOOOOO MUCH
+            <br>
+            MERI JAAN!
+        </div>
+
+        <div class="names">MUNEEB ❤️ ANUSHA</div>
+
+        <h2>HAPPY NEW YEAR 2027</h2>
+
+        <p class="signature">
+            With all my love,
+            <br>
+            Yours, Muneeb ❤️
+        </p>
+
+    </div>
 
 </div>
 
@@ -504,13 +735,17 @@ One More Hug 🤗
 const stars = document.getElementById("stars");
 
 for (let i = 0; i < 55; i++) {
+
     const star = document.createElement("span");
+
     star.className = "star";
     star.innerHTML = "✦";
+
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
     star.style.animationDelay = Math.random() * 3 + "s";
     star.style.fontSize = (8 + Math.random() * 13) + "px";
+
     stars.appendChild(star);
 }
 
@@ -518,8 +753,11 @@ for (let i = 0; i < 55; i++) {
 // FLOATING HEARTS
 
 function createHeart() {
+
     const heart = document.createElement("span");
+
     heart.className = "floating-heart";
+
     heart.innerHTML = ["♥", "♡", "💗", "💕"][
         Math.floor(Math.random() * 4)
     ];
@@ -539,6 +777,7 @@ setInterval(createHeart, 700);
 // NAVIGATION
 
 function showScreen(id) {
+
     document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
     });
@@ -558,6 +797,7 @@ function showScreen(id) {
 let candleBlown = false;
 
 function blowCandle() {
+
     if (candleBlown) return;
 
     candleBlown = true;
@@ -565,7 +805,7 @@ function blowCandle() {
     document.getElementById("flame").style.display = "none";
 
     document.getElementById("candleText").innerText =
-        "Your wish is now in the stars! ✨❤️";
+        "Your wish is now in the stars! ✨";
 
     document.getElementById("candleButton").style.display = "none";
 
@@ -582,6 +822,7 @@ let drawing = false;
 let lastPoint = null;
 
 function heartPoint(t) {
+
     const x = 16 * Math.pow(Math.sin(t), 3);
 
     const y = 13 * Math.cos(t)
@@ -596,6 +837,7 @@ function heartPoint(t) {
 }
 
 function drawDottedHeart() {
+
     ctx.clearRect(0, 0, 420, 420);
 
     ctx.fillStyle = "#ff70ad";
@@ -603,6 +845,7 @@ function drawDottedHeart() {
     ctx.shadowBlur = 8;
 
     for (let i = 0; i < 180; i++) {
+
         const point = heartPoint(i * Math.PI * 2 / 180);
 
         ctx.beginPath();
@@ -614,6 +857,7 @@ function drawDottedHeart() {
 }
 
 function getPosition(event) {
+
     const rect = canvas.getBoundingClientRect();
 
     return {
@@ -623,6 +867,7 @@ function getPosition(event) {
 }
 
 canvas.addEventListener("pointerdown", function(event) {
+
     event.preventDefault();
 
     drawing = true;
@@ -632,6 +877,7 @@ canvas.addEventListener("pointerdown", function(event) {
 });
 
 canvas.addEventListener("pointermove", function(event) {
+
     if (!drawing) return;
 
     event.preventDefault();
@@ -646,12 +892,14 @@ canvas.addEventListener("pointermove", function(event) {
     ctx.lineWidth = 5;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+
     ctx.stroke();
 
     lastPoint = point;
 });
 
 function stopDrawing() {
+
     drawing = false;
     lastPoint = null;
 }
@@ -664,21 +912,24 @@ function clearDrawing() {
 }
 
 
-// PIN
+// SECRET PIN
 
 function checkPIN() {
+
     const pin = document.getElementById("pinInput").value;
     const message = document.getElementById("pinMessage");
 
     if (pin === "2498") {
+
         message.style.color = "#ff91c2";
-        message.innerText = "You unlocked my heart! ❤️";
+        message.innerText = "You unlocked my heart!";
 
         setTimeout(() => showScreen("letterScreen"), 800);
 
     } else {
+
         message.style.color = "#ff5555";
-        message.innerText = "Not quite, my love! Try again 💗";
+        message.innerText = "Not quite, my love! Try again.";
 
         document.getElementById("pinInput").value = "";
     }
@@ -687,7 +938,11 @@ function checkPIN() {
 document.getElementById("pinInput").addEventListener(
     "keydown",
     function(event) {
-        if (event.key === "Enter") checkPIN();
+
+        if (event.key === "Enter") {
+            checkPIN();
+        }
+
     }
 );
 
@@ -700,19 +955,29 @@ const fireCtx = fireCanvas.getContext("2d");
 let particles = [];
 let fireAnimation = null;
 
-function launchFireworks() {
+function resizeFireworks() {
 
     fireCanvas.width = window.innerWidth;
     fireCanvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeFireworks);
+
+function launchFireworks() {
+
+    resizeFireworks();
+
     fireCanvas.style.display = "block";
 
     particles = [];
 
-    for (let burst = 0; burst < 8; burst++) {
-        const cx = Math.random() * fireCanvas.width;
-        const cy = Math.random() * fireCanvas.height * 0.7;
+    for (let burst = 0; burst < 9; burst++) {
 
-        for (let i = 0; i < 35; i++) {
+        const cx = Math.random() * fireCanvas.width;
+        const cy = Math.random() * fireCanvas.height * .7;
+
+        for (let i = 0; i < 40; i++) {
+
             const angle = Math.random() * Math.PI * 2;
             const speed = 1 + Math.random() * 4;
 
@@ -721,20 +986,23 @@ function launchFireworks() {
                 y: cy,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
-                life: 60,
-                color: Math.random() > 0.5
-                    ? "#ff70ad" : "#75d5ff"
+                life: 65,
+                color: Math.random() > .5 ? "#ff70ad" : "#75d5ff"
             });
         }
     }
 
     function animate() {
+
         fireCtx.clearRect(
-            0, 0, fireCanvas.width, fireCanvas.height
+            0, 0,
+            fireCanvas.width,
+            fireCanvas.height
         );
 
         particles.forEach(p => {
-            fireCtx.globalAlpha = p.life / 60;
+
+            fireCtx.globalAlpha = p.life / 65;
             fireCtx.fillStyle = p.color;
 
             fireCtx.beginPath();
@@ -743,7 +1011,7 @@ function launchFireworks() {
 
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.025;
+            p.vy += .025;
             p.life--;
         });
 
@@ -752,40 +1020,61 @@ function launchFireworks() {
         particles = particles.filter(p => p.life > 0);
 
         if (particles.length > 0) {
+
             fireAnimation = requestAnimationFrame(animate);
+
         } else {
+
             fireCanvas.style.display = "none";
+            fireAnimation = null;
         }
     }
-
-    if (fireAnimation) cancelAnimationFrame(fireAnimation);
-
-    animate();
-}
-
-
-// FINAL POPUP
-
-function showFinal() {
-    document.getElementById("finalPopup").style.display = "flex";
-    launchFireworks();
-}
-
-function closeFinal() {
-    document.getElementById("finalPopup").style.display = "none";
 
     if (fireAnimation) {
         cancelAnimationFrame(fireAnimation);
     }
 
-    fireCanvas.style.display = "none";
-
-    showScreen("welcome");
+    animate();
 }
+
+
+// FINAL YES ACTION
+
+let finalClicked = false;
+
+function sayYes() {
+
+    if (finalClicked) return;
+
+    finalClicked = true;
+
+    document.querySelector(".yes-button").disabled = true;
+
+    // Full screen rotation
+
+    document.body.classList.add("celebrating");
+
+    // Fireworks
+
+    launchFireworks();
+
+    // Extra floating hearts
+
+    for (let i = 0; i < 50; i++) {
+        setTimeout(createHeart, i * 40);
+    }
+
+    // Final popup
+
+    setTimeout(() => {
+
+        document.body.classList.remove("celebrating");
+
+        if (fireAnimation) {
+            cancelAnimationFrame(fireAnimation);
+            fireAnimation 
 
 </script>
 
 </body>
-</html>
-
-
+</html
